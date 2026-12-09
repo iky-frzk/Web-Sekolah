@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MTs Almas'udiyah — Agamis, Cerdas, dan Berbudaya</title>
+<title>MTs Almas'udiyah — Agamis Cerdas dan Berbudaya</title>
 <meta name="description" content="Profil resmi MTs Almas'udiyah, Sreseh, Sampang, Jawa Timur: visi, misi, tujuan, statistik sekolah, dan informasi SPMB.">
 <meta name="theme-color" content="#064e3b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -265,6 +265,153 @@ footer a:hover{color:var(--em-l)}
   .hero-cta{flex-direction:column}
   .spmb-top{padding:22px}
 }
+
+/* =====================================================================
+   FITUR BARU: Statistik interaktif, Berita, Modal, Dasbor Admin
+   ===================================================================== */
+/* ---------- Kartu statistik interaktif ---------- */
+button.stat{width:100%;font:inherit;color:inherit;cursor:pointer;position:relative;transition:opacity .7s ease,transform .25s,background .25s,border-color .25s,box-shadow .25s}
+button.stat>span{display:block}
+button.stat:hover,button.stat:focus-visible{transform:translateY(-6px);background:rgba(255,255,255,.16);border-color:var(--em-l);box-shadow:0 18px 36px -14px rgba(0,0,0,.55)}
+button.stat>.hint{display:inline-block;margin-top:14px;font-size:.72rem;font-weight:700;letter-spacing:.03em;padding:4px 12px;border-radius:999px;background:rgba(52,211,153,.18);color:var(--mint);transition:background .25s,color .25s}
+button.stat:hover>.hint,button.stat:focus-visible>.hint{background:var(--em);color:var(--g900)}
+button.stat .ico{transition:transform .3s}
+button.stat:hover .ico{transform:scale(1.18) rotate(-6deg)}
+
+/* ---------- Berita ---------- */
+.filter-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.chip{padding:9px 22px;border-radius:999px;font-weight:700;font-size:.9rem;color:var(--gray700);background:#fff;border:1.5px solid var(--gray200);transition:all .2s}
+.chip:hover{background:var(--mint);color:var(--g800);border-color:#a7f3d0}
+.chip[aria-pressed="true"]{background:linear-gradient(135deg,var(--g800),var(--g600));color:#fff;border-color:transparent;box-shadow:var(--shadow)}
+.berita-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.bcard{overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;animation:fade .5s ease both}
+.bcard:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.bimg{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,var(--g700),var(--em));display:grid;place-items:center;color:rgba(255,255,255,.85)}
+.bimg .ico{width:46px;height:46px}
+.bimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.bcard:hover .bimg img{transform:scale(1.06)}
+.bbody{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bmeta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.8rem;color:var(--gray500)}
+.bmeta .tag{margin:0}
+.bbody h3{font-size:1.1rem;line-height:1.35;color:var(--g800)}
+.bbody p{font-size:.92rem;color:var(--gray700)}
+.bmore{margin-top:auto;padding-top:10px;font-weight:700;color:var(--g600);display:inline-flex;align-items:center;gap:6px;align-self:flex-start}
+.bmore:hover{color:var(--g800);gap:10px}
+.empty{text-align:center;color:var(--gray500);padding:28px 12px}
+
+/* ---------- Modal / Pop-up ---------- */
+.ovl{position:fixed;inset:0;z-index:300;background:rgba(4,40,30,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:20px}
+.ovl.open{display:flex;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}}
+.dlg{background:#fff;border-radius:22px;width:min(860px,100%);max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 70px -20px rgba(0,0,0,.55);animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:translateY(20px) scale(.97)}}
+.dlg-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;background:linear-gradient(135deg,var(--g800),var(--g600));color:#fff}
+.dlg-h h3{font-size:1.1rem}
+.xbtn{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:1.5rem;line-height:1;flex:none;transition:background .2s}
+.xbtn:hover{background:rgba(255,255,255,.32)}
+.dlg-b{padding:24px;overflow:auto}
+.art-img{border-radius:16px;overflow:hidden;margin-bottom:18px;max-height:360px}
+.art-img img{width:100%;height:100%;max-height:360px;object-fit:cover}
+.art-t{font-size:clamp(1.3rem,3vw,1.75rem);line-height:1.25;color:var(--g800);margin:8px 0 18px}
+.art-b p{margin-bottom:14px;color:var(--gray700)}
+.search,.fld input,.fld select,.fld textarea{width:100%;padding:12px 16px;border:1.5px solid var(--gray200);border-radius:12px;font:inherit;background:#fff;color:var(--text)}
+.search{margin-bottom:12px}
+.search:focus,.fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-color:var(--em);box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.cnt{font-size:.85rem;color:var(--gray500);margin-bottom:10px}
+.tbl-wrap{overflow:auto;max-height:52vh;border:1px solid var(--gray200);border-radius:14px}
+table.dt{width:100%;border-collapse:collapse;font-size:.92rem}
+.dt th{position:sticky;top:0;background:var(--mint);color:var(--g800);text-align:left;padding:11px 14px;font-weight:800}
+.dt td{padding:10px 14px;border-top:1px solid var(--gray100)}
+.dt tr:hover td{background:var(--gray50)}
+.dt th:first-child,.dt td:first-child{width:56px;text-align:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips .chip{padding:7px 16px;font-size:.85rem}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.pcard{border:1px solid var(--gray200);border-radius:16px;overflow:hidden;background:#fff;transition:transform .2s,box-shadow .2s}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.pfoto{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,var(--g700),var(--em));display:grid;place-items:center;color:#fff}
+.pfoto .ico{width:44px;height:44px}
+.pfoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pbody{padding:14px 16px}
+.pbody h4{font-size:.98rem;color:var(--g800);line-height:1.3}
+.pbody p{font-size:.85rem;color:var(--gray700);margin:4px 0 8px}
+.pbody .tag{margin:0 6px 0 0}
+.pbody small{color:var(--gray500);font-weight:700}
+
+/* ---------- Footer: tombol gembok & toast ---------- */
+.lockbtn{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;opacity:.45;transition:opacity .2s,background .2s}
+.lockbtn:hover,.lockbtn:focus-visible{opacity:1;background:rgba(255,255,255,.1)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--g800);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.92rem;box-shadow:var(--shadow);z-index:500;opacity:0;pointer-events:none;transition:all .3s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Dasbor Admin ---------- */
+.adm{position:fixed;inset:0;z-index:400;display:none;overflow:auto;color:#fff;background:linear-gradient(120deg,#04281e,#065f46,#10b981,#047857,#04281e);background-size:400% 400%;animation:gradMove 16s ease infinite}
+.adm.open{display:block}
+@keyframes gradMove{50%{background-position:100% 50%}}
+.marq{background:rgba(0,0,0,.35);overflow:hidden;white-space:nowrap;padding:9px 0;font-weight:700;font-size:.9rem;position:sticky;top:0;z-index:2;backdrop-filter:blur(6px)}
+.marq span{display:inline-block;padding-left:100%;animation:marq 30s linear infinite}
+@keyframes marq{to{transform:translateX(-100%)}}
+.adm-wrap{width:min(1000px,100% - 32px);margin:24px auto 60px}
+.adm-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.adm-top h1{font-size:clamp(1.25rem,3vw,1.7rem)}
+.status{display:flex;align-items:center;gap:10px;font-size:.88rem;color:rgba(255,255,255,.88);margin-top:4px}
+.live{width:10px;height:10px;border-radius:50%;background:var(--em-l);box-shadow:0 0 0 4px rgba(52,211,153,.4);animation:pulse 2s infinite;flex:none}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn-sm{padding:9px 18px;font-size:.85rem}
+.btn-light{background:#fff;color:var(--g800)}
+.btn-light:hover{background:var(--mint)}
+.btn-danger{background:#dc2626;color:#fff}
+.btn-danger:hover{background:#b91c1c}
+.anav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px}
+.anav button{padding:10px 20px;border-radius:999px;font-weight:700;font-size:.9rem;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);transition:all .2s}
+.anav button:hover{background:rgba(255,255,255,.26)}
+.anav button.on{background:#fff;color:var(--g800)}
+.adm-card{background:rgba(255,255,255,.97);color:var(--text);border-radius:20px;padding:26px;box-shadow:0 24px 50px -20px rgba(0,0,0,.5);animation:cardIn .45s ease}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.adm-card h2{color:var(--g800);font-size:1.3rem;margin-bottom:14px}
+.adm-card.login{max-width:420px;margin:12vh auto 0;text-align:center}
+.adm-card.login p{color:var(--gray500);font-size:.92rem;margin-bottom:16px}
+.adm-card.login .fld{text-align:left}
+.err{color:#dc2626;font-weight:700;font-size:.88rem;min-height:1.3em;margin-bottom:8px}
+.lh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.lh h2{margin:0}
+.sum{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.sum span{background:var(--mint);color:var(--g800);padding:5px 14px;border-radius:999px;font-weight:700;font-size:.82rem}
+.arow{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid var(--gray200);border-radius:14px;margin-bottom:10px;transition:background .2s,transform .2s}
+.arow:hover{background:var(--gray50);transform:translateX(4px)}
+.arow .th{width:64px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--g700),var(--em));overflow:hidden;display:grid;place-items:center;color:#fff;flex:none}
+.arow .th img{width:100%;height:100%;object-fit:cover}
+.ainfo{flex:1;min-width:0}
+.ainfo b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ainfo small{color:var(--gray500)}
+.aact{display:flex;gap:8px;flex:none}
+.fld{display:grid;gap:6px;margin-bottom:16px}
+.fld label{font-weight:700;font-size:.88rem;color:var(--g800)}
+.fld small{color:var(--gray500);font-size:.8rem}
+.fld textarea{resize:vertical;min-height:170px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fprev{border:2px dashed var(--gray200);border-radius:14px;min-height:90px;display:grid;place-items:center;overflow:hidden;color:var(--gray500);font-size:.88rem}
+.fprev img{max-height:200px;width:auto;margin:auto}
+.note{background:#fffbeb;border:1px solid #fde68a;color:#78350f;padding:12px 16px;border-radius:12px;font-size:.88rem;margin-bottom:14px}
+.steps{padding-left:20px;margin:0 0 16px;color:var(--gray700);font-size:.92rem}
+.steps li{margin-bottom:6px;list-style:decimal}
+.code{width:100%;min-height:280px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;padding:14px;border:1.5px solid var(--gray200);border-radius:12px;background:var(--gray50);color:var(--text);margin-bottom:14px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+
+@media (max-width:1000px){.berita-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .berita-grid{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .ovl{padding:10px}
+  .dlg-b{padding:18px}
+  .adm .btn,.dlg .btn{width:auto}
+  .arow{flex-wrap:wrap}
+  .aact{width:100%}
+  .adm-card{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .adm,.marq span,.bcard,.dlg,.adm-card,.live{animation:none}
+}
 </style>
 </head>
 
@@ -353,6 +500,19 @@ footer a:hover{color:var(--em-l)}
   </div>
 </section>
 
+<!-- ===================== BERITA UTAMA ===================== -->
+<section id="berita" class="section alt">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Portal Informasi</span>
+      <h2>Berita Utama</h2>
+      <p>Kabar terbaru seputar kegiatan, prestasi, dan pengumuman madrasah.</p>
+    </div>
+    <div class="filter-bar reveal" id="beritaFilter" role="group" aria-label="Filter kategori berita"></div>
+    <div class="berita-grid" id="beritaGrid" aria-live="polite"></div>
+  </div>
+</section>
+
 <!-- ===================== INFORMASI SPMB & PENGUMUMAN ===================== -->
 <section id="spmb" class="section">
   <div class="container">
@@ -426,9 +586,26 @@ footer a:hover{color:var(--em-l)}
     <div class="copy">
       <span id="copyText"></span>
       <span data-bind="sekolah.tagline"></span>
+      <button type="button" class="lockbtn" id="lockBtn" aria-label="Buka panel admin" title="Panel Admin (Ctrl+Shift+A)"></button>
     </div>
   </div>
 </footer>
+
+<!-- ===================== MODAL / POP-UP UMUM ===================== -->
+<div class="ovl" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="dlg" id="mDlg">
+    <div class="dlg-h"><h3 id="mTitle"></h3><button type="button" class="xbtn" id="mClose" aria-label="Tutup">&times;</button></div>
+    <div class="dlg-b" id="mBody"></div>
+  </div>
+</div>
+
+<!-- ===================== DASBOR ADMIN (TERSEMBUNYI) ===================== -->
+<div class="adm" id="adm" role="dialog" aria-modal="true" aria-label="Panel Admin">
+  <div class="marq" aria-live="off"><span id="marqText"></span></div>
+  <div class="adm-wrap" id="admRoot"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <button class="totop" id="toTop" aria-label="Kembali ke atas">
   <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
@@ -446,13 +623,13 @@ const CONFIG = {
   /* ---------- A. IDENTITAS SEKOLAH ---------- */
   sekolah: {
     nama: "MTs Almas'udiyah",
-    tagline: "Agamis, Cerdas, dan Berbudaya",
+    tagline: "Agamis Cerdas dan Berbudaya",
     ringkasan: "Mewujudkan peserta didik yang unggul dalam prestasi, berimtaq, beriptek, berakhlakul karimah, serta berwawasan lingkungan dalam lingkungan belajar yang aman, nyaman, dan menyenangkan.",
     alamat: "Jl. KH. Abd. Qahir, Pramian, Taman, Kec. Sreseh, Kabupaten Sampang, Jawa Timur 69273",
     alamatSingkat: "Jl. KH. Abd. Qahir, Pramian, Taman, Sreseh, Sampang",
     telepon: "0857-4554-8459",            /* CONTOH — ganti nomor telepon */
     teleponLink: "085330801596",         /* CONTOH — format internasional tanpa spasi/strip */
-    email: "info@mtsalmasudiyah.sch.id",   /* CONTOH — ganti email resmi */
+    email: "mtsalmasudiyah01@gmail.com",   /* CONTOH — ganti email resmi */
     jamLayanan: "Sabtu – Kamis, 07.00 – 12.00 WIB", /* CONTOH */
     logoUrl: "https://cdn.phototourl.com/anon/2026-12-08-7895b947-c9fa-4af8-8fdc-c08acd53da60.jpg",                           /* Isi dengan alamat gambar logo (mis. "logo.png"). Kosongkan untuk memakai huruf awal. */
     logoHuruf: "M",
@@ -465,6 +642,7 @@ const CONFIG = {
     { teks: "Profil & Visi-Misi", href: "#profil" },
     { teks: "Tujuan",            href: "#tujuan" },
     { teks: "Statistik",         href: "#statistik" },
+    { teks: "Berita Utama",      href: "#berita" },
     { teks: "Informasi SPMB",    href: "#spmb" },
     { teks: "Kontak",            href: "#kontak" }
   ],
@@ -486,7 +664,7 @@ const CONFIG = {
   profil: {
     /* Satu elemen = satu paragraf */
     paragraf: [
-      "MTs Almas'udiyah berlokasi di Kecamatan Sreseh, Kabupaten Sampang, Jawa Timur, dengan tagline \"Agamis, Cerdas, dan Berbudaya\".",
+      "MTs Almas'udiyah berlokasi di Kecamatan Sreseh, Kabupaten Sampang, Jawa Timur, dengan tagline \"Agamis Cerdas dan Berbudaya\".",
       "Sekolah ini berupaya mewujudkan peserta didik yang unggul dalam prestasi, berimtaq, beriptek, berakhlakul karimah, serta berwawasan lingkungan dalam lingkungan belajar yang aman, nyaman, dan menyenangkan."
     ],
     /* Tabel identitas: [label, isi]. Tambah/hapus baris sesuai kebutuhan. */
@@ -530,16 +708,16 @@ const CONFIG = {
      akhiran = teks setelah angka, mis. "+" atau "%" (boleh dikosongkan)
      SEMUA ANGKA DI BAWAH ADALAH CONTOH — GANTI DENGAN DATA TERBARU. */
   statistik: [
-    { ikon: "users", label: "Jumlah Siswa",  nilai: 149, akhiran: "",  ket: "Peserta didik aktif" },
-    { ikon: "user",  label: "Guru & Staf",   nilai: 21,  akhiran: "",  ket: "Pendidik & tenaga kependidikan" },
-    { ikon: "home",  label: "Rombel / Kelas", nilai: 6,  akhiran: "",  ket: "Rombongan belajar" },
-    { ikon: "award", label: "Prestasi",      nilai: 15,  akhiran: "+", ket: "Penghargaan tingkat kecamatan/kabupaten" }
+    { ikon: "users", kunci: "siswa", label: "Jumlah Siswa",  nilai: 156, akhiran: "",  ket: "Peserta didik aktif" },
+    { ikon: "user",  kunci: "guru", label: "Guru & Staf",   nilai: 22,  akhiran: "",  ket: "Pendidik & tenaga kependidikan" },
+    { ikon: "home",  kunci: "rombel", label: "Rombel / Kelas", nilai: 6,  akhiran: "",  ket: "Rombongan belajar" },
+    { ikon: "award", kunci: "prestasi", label: "Prestasi",      nilai: 15,  akhiran: "+", ket: "Penghargaan tingkat kecamatan/kabupaten" }
   ],
   statistikCatatan: "Data keadaan sekolah per desember 2026",
 
   /* ---------- I. INFORMASI SPMB ---------- */
   spmb: {
-    tahunAjaran: "2026/2027",                   /* CONTOH */
+    tahunAjaran: "2027/2028",                   /* CONTOH */
     status: "Segera Dibuka",                    /* mis. "Dibuka", "Ditutup", "Segera Dibuka" */
     deskripsi: "Informasi pendaftaran peserta didik baru MTs Almas'udiyah. Silakan hubungi panitia untuk formulir dan keterangan lebih lanjut.",
     tombolDaftar: { teks: "Tanya Panitia via WhatsApp" },
@@ -574,6 +752,259 @@ const CONFIG = {
       jam: "Senin – Sabtu, 08.00 – 13.00 WIB",
       pesanWa: "Assalamu'alaikum, saya ingin menanyakan informasi SPMB MTs Almas'udiyah."
     }
+  },
+
+  /* ---------- K. BERITA UTAMA ----------
+     Biasanya dikelola lewat Dasbor Admin (ikon gembok di footer / Ctrl+Shift+A).
+     Untuk menyimpan permanen: salin kode dari menu "Export / Salin CONFIG"
+     lalu tempel menggantikan seluruh blok  berita: [ ... ],  ini.
+     kategori : harus sama dengan salah satu di admin.kategori
+     tanggal  : format "tahun-bulan-hari", mis. "2026-12-01"
+     gambar   : alamat gambar (boleh kosong ""). Paragraf dipisah baris kosong (\n\n). */
+  berita: [
+    { id: "b1", judul: "Peringatan Maulid Nabi Muhammad SAW di Madrasah", kategori: "Kegiatan", tanggal: "2026-12-05", gambar: "",
+      ringkasan: "Seluruh siswa dan dewan guru mengikuti rangkaian peringatan Maulid Nabi berupa pembacaan shalawat, ceramah, dan doa bersama.",
+      isi: "Seluruh siswa dan dewan guru MTs Almas'udiyah mengikuti rangkaian peringatan Maulid Nabi Muhammad SAW di halaman madrasah. Acara diisi pembacaan shalawat, ceramah keagamaan, dan doa bersama.\n\nKegiatan ini diharapkan menumbuhkan kecintaan siswa kepada Rasulullah serta meneladani akhlak beliau dalam kehidupan sehari-hari." },
+    { id: "b2", judul: "Siswa Raih Juara 1 Lomba Pidato Bahasa Arab Tingkat Kecamatan", kategori: "Prestasi", tanggal: "2026-11-28", gambar: "",
+      ringkasan: "Perwakilan madrasah berhasil meraih juara pertama dalam lomba pidato bahasa Arab yang diikuti belasan sekolah.",
+      isi: "Perwakilan MTs Almas'udiyah berhasil meraih juara 1 dalam lomba pidato bahasa Arab tingkat Kecamatan Sreseh yang diikuti belasan madrasah dan sekolah.\n\nKeberhasilan ini merupakan buah dari bimbingan intensif para guru dan kerja keras siswa. Selanjutnya, juara akan dipersiapkan mengikuti lomba tingkat kabupaten." },
+    { id: "b3", judul: "Pengumuman Jadwal Penilaian Akhir Semester Ganjil", kategori: "Pengumuman", tanggal: "2026-11-20", gambar: "",
+      ringkasan: "Penilaian Akhir Semester Ganjil akan dilaksanakan sesuai jadwal. Siswa diminta menyiapkan diri dan melunasi administrasi.",
+      isi: "Diberitahukan kepada seluruh siswa bahwa Penilaian Akhir Semester Ganjil akan dilaksanakan sesuai jadwal yang ditempel di papan pengumuman madrasah.\n\nSiswa diharapkan mempersiapkan diri, membawa perlengkapan ujian, dan mengenakan seragam sesuai ketentuan." },
+    { id: "b4", judul: "Gotong Royong Jumat Bersih Menjaga Lingkungan Madrasah", kategori: "Kegiatan", tanggal: "2026-11-14", gambar: "",
+      ringkasan: "Warga madrasah bersama-sama membersihkan halaman, kelas, dan area taman sebagai wujud wawasan lingkungan.",
+      isi: "Warga MTs Almas'udiyah menggelar kegiatan Jumat Bersih dengan membersihkan halaman, ruang kelas, dan taman madrasah.\n\nKegiatan rutin ini bagian dari upaya mewujudkan lingkungan belajar yang sehat, asri, dan nyaman." },
+    { id: "b5", judul: "Tim Futsal Madrasah Menembus Semifinal Turnamen Antar-MTs", kategori: "Prestasi", tanggal: "2026-11-02", gambar: "",
+      ringkasan: "Tim futsal putra melaju hingga semifinal turnamen antar-madrasah tingkat kabupaten dengan semangat sportivitas tinggi.",
+      isi: "Tim futsal putra MTs Almas'udiyah melaju hingga babak semifinal dalam turnamen antar-MTs tingkat kabupaten.\n\nMeski belum berhasil ke final, para pemain menunjukkan sportivitas dan kerja sama tim yang patut diapresiasi." },
+    { id: "b6", judul: "Sosialisasi Awal SPMB Tahun Ajaran 2027/2028", kategori: "Pengumuman", tanggal: "2026-10-25", gambar: "",
+      ringkasan: "Panitia memulai sosialisasi penerimaan peserta didik baru kepada calon siswa dan orang tua wali.",
+      isi: "Panitia SPMB MTs Almas'udiyah mulai melakukan sosialisasi penerimaan peserta didik baru Tahun Ajaran 2027/2028 kepada calon siswa dan orang tua wali.\n\nInformasi jadwal dan persyaratan lengkap dapat dilihat pada bagian Informasi SPMB di website ini." }
+  ],
+
+  /* ---------- L. DAFTAR KELAS (Rombel) ---------- */
+  kelas: ["VII-A", "VII-B", "VIII-A", "VIII-B", "IX-A", "IX-B"],
+
+  /* ---------- M. DATA SISWA (CONTOH) ----------
+     Di bawah ini adalah pembangkit data contoh (149 siswa) agar pop-up langsung terisi.
+     UNTUK DATA ASLI: hapus seluruh blok "siswa: (function(){ ... })()," lalu ganti dengan:
+       siswa: [
+         { nama: "Nama Lengkap", kelas: "VII-A", alamat: "Dsn. ..., Ds. ..." },
+         ...
+       ],
+     "kelas" harus sama persis dengan salah satu isi daftar kelas di atas. */
+  siswa: [
+    { nama: "Ahmad Riyadil Jinan", kelas: "VII-A", alamat: "Gigir" },
+    { nama: "Alif Fahrillah Ibrahim", kelas: "VII-A", alamat: "Kediri" },
+    { nama: "As'Adur Rofiq Nafis", kelas: "VII-A", alamat: "Kediri" },
+    { nama: "Alif Aminul Haq Putra", kelas: "VII-A", alamat: "Malajah Bangkalan" },
+    { nama: "Dafa Ibnu Ahmad Zaini", kelas: "VII-A", alamat: "Drusah" },
+    { nama: "Fauzil Akbar", kelas: "VII-A", alamat: "Taman" },
+    { nama: "Hafiz Insan Kamil", kelas: "VII-A", alamat: "Drusah" },
+    { nama: "Lutfi Hasbullah Ramadhan", kelas: "VII-A", alamat: "Bali" },
+    { nama: "M. Naufal Afkar", kelas: "VII-A", alamat: "Noreh" },
+    { nama: "M. Risqi Maulana Hasby", kelas: "VII-A", alamat: "Bali" },
+    { nama: "Moh Hasbiyallah", kelas: "VII-A", alamat: "Taman" },
+    { nama: "Moh Saiful Bahri", kelas: "VII-A", alamat: "Kampao" },
+    { nama: "Mohammad Ilham Nurfajar", kelas: "VII-A", alamat: "Gudeman" },
+    { nama: "Muhammad Alvin Bakri", kelas: "VII-A", alamat: "Ko'olan" },
+    { nama: "Muhammad Rafa Azka Pratama", kelas: "VII-A", alamat: "Labuhan" },
+    { nama: "Moh. Hafil Aminulloh", kelas: "VII-A", alamat: "Morpao" },
+    { nama: "Muhammad Afif", kelas: "VII-A", alamat: "Bu'pote" },
+    { nama: "Muhammad Haydar Ali", kelas: "VII-A", alamat: "Denpasar" },
+    { nama: "Muhammad Salman Alfarisi", kelas: "VII-A", alamat: "Denpasar" },
+    { nama: "Nus'Adur Rofiq Nafis", kelas: "VII-A", alamat: "Noreh" },
+    { nama: "Noeril Anwar", kelas: "VII-A", alamat: "Leggung" },
+    { nama: "Sahrul Imami", kelas: "VII-A", alamat: "Drusah" },
+    { nama: "Salman Farisy", kelas: "VII-A", alamat: "Surabaya" },
+    { nama: "Shaihul Imam Aliyefi", kelas: "VII-A", alamat: "Taman" },
+    { nama: "Shalahur Ramdhani", kelas: "VII-A", alamat: "Bu'pote" },
+    { nama: "Taufiqur Rohman", kelas: "VII-A", alamat: "Bundah" },
+    { nama: "Unis Fayumiy", kelas: "VII-A", alamat: "Bundah" },
+    { nama: "Walidus Sholeh", kelas: "VII-A", alamat: "Batas" },
+    { nama: "Zeinal Hafli", kelas: "VII-A", alamat: "Bu'pote" },
+    { nama: "Abdul Basith", kelas: "VII-B", alamat: "Gigir" },
+    { nama: "Abdulloh Faqih", kelas: "VII-B", alamat: "Surabaya" },
+    { nama: "Ach. Fatih Shidqullah", kelas: "VII-B", alamat: "Surabaya" },
+    { nama: "Adi Pranata Putra", kelas: "VII-B", alamat: "Bali" },
+    { nama: "Ahmad Alfiand Firmansyah", kelas: "VII-B", alamat: "Rabet Kolla" },
+    { nama: "Ahmad Rifqi Fanani Akbar", kelas: "VII-B", alamat: "Lombang Laok" },
+    { nama: "Aziz Riyadhy Mujibullah Mahesa Jennar", kelas: "VII-B", alamat: "Taman" },
+    { nama: "Ikmal Sabili", kelas: "VII-B", alamat: "Serabi Timur" },
+    { nama: "Khoirul Anam", kelas: "VII-B", alamat: "Rabet" },
+    { nama: "M. Haikal Ahda Ghifari", kelas: "VII-B", alamat: "Kolla" },
+    { nama: "Muhammad Maulana Jalaluddin Rumi", kelas: "VII-B", alamat: "Marparan" },
+    { nama: "M. Rafardhan Alby Luthfi", kelas: "VII-B", alamat: "Kolla" },
+    { nama: "M. Risqi Maulana Hasby", kelas: "VII-B", alamat: "Bangsah" },
+    { nama: "Mochammad Azam Maulana", kelas: "VII-B", alamat: "Rabet" },
+    { nama: "Moh. Abidzar", kelas: "VII-B", alamat: "Rosep" },
+    { nama: "Moh. Fahrus Salam Arrahman", kelas: "VII-B", alamat: "Drusah" },
+    { nama: "Moh. Jamaluddin Sayyidin", kelas: "VII-B", alamat: "Sumenep" },
+    { nama: "Mohamad Farhan Maulidi", kelas: "VII-B", alamat: "Noreh" },
+    { nama: "Mohammad Hilmi Muqaddas", kelas: "VII-B", alamat: "Rabet" },
+    { nama: "Nur Aliv Fawaid", kelas: "VII-B", alamat: "Bundah" },
+    { nama: "Salman Al Farisi", kelas: "VII-B", alamat: "Rabet" },
+    { nama: "Sonhaji Tria Putra", kelas: "VII-B", alamat: "Taman" },
+    { nama: "Abd. Azis", kelas: "VIII-A", alamat: "Jengpaek" },
+    { nama: "Abdullah Khairul Azzam", kelas: "VIII-A", alamat: "Solo" },
+    { nama: "Al Hanif Syahruden", kelas: "VIII-A", alamat: "Bali" },
+    { nama: "Birrul Walidain", kelas: "VIII-A", alamat: "Sumur Pandan" },
+    { nama: "Dawa Mussalam Al Kholil", kelas: "VIII-A", alamat: "Serabi Barat" },
+    { nama: "Fahimul Ulumin Nafis", kelas: "VIII-A", alamat: "Labang Noreh" },
+    { nama: "Faiqur Rijal", kelas: "VIII-A", alamat: "Bali" },
+    { nama: "Faiz Nur Hamdaniy", kelas: "VIII-A", alamat: "Ko'olan" },
+    { nama: "Ghovrillah Azizi Suryanata", kelas: "VIII-A", alamat: "Pramian" },
+    { nama: "Hilmi Zainal Arifin", kelas: "VIII-A", alamat: "Kudus" },
+    { nama: "M. Afif Firdausi", kelas: "VIII-A", alamat: "Gudeman" },
+    { nama: "M. Da'Iyal Azuma Al Khawarizmi", kelas: "VIII-A", alamat: "Kampao" },
+    { nama: "M. Jazilul Fawaid", kelas: "VIII-A", alamat: "Marparan" },
+    { nama: "M. Rafa Andirian Asari", kelas: "VIII-A", alamat: "Noreh" },
+    { nama: "M. Riski", kelas: "VIII-A", alamat: "Batu Putih" },
+    { nama: "Moh. Firdan Maulana", kelas: "VIII-A", alamat: "Madegan" },
+    { nama: "Moh. Nazar Firqi Zidan", kelas: "VIII-A", alamat: "Junok" },
+    { nama: "Moh. Nurul Huda", kelas: "VIII-A", alamat: "Serabi Timur" },
+    { nama: "Moh. Sholeh Fadil", kelas: "VIII-A", alamat: "Lombang Laok" },
+    { nama: "Mohammad Shodih Al-Amin Al-Aziz", kelas: "VIII-A", alamat: "Konang" },
+    { nama: "Muhammad Haikal Fitrotulloh", kelas: "VIII-A", alamat: "Air Mata" },
+    { nama: "Muhammad Ismu Naufal Hadis Hamzah", kelas: "VIII-A", alamat: "Sumur Pandan" },
+    { nama: "Muhammad Reza Adibus Sholeh", kelas: "VIII-A", alamat: "Bali" },
+    { nama: "Nashril Waaidhil Choir", kelas: "VIII-A", alamat: "Galisan" },
+    { nama: "Nashrum Minallah", kelas: "VIII-A", alamat: "Kampao" },
+    { nama: "Nurul Badrih", kelas: "VIII-A", alamat: "Jakarta" },
+    { nama: "Panji Sulaiman", kelas: "VIII-A", alamat: "Masaran" },
+    { nama: "Radif Rizky Abdillah", kelas: "VIII-A", alamat: "Bali" },
+    { nama: "Saiful Arif", kelas: "VIII-A", alamat: "Bali" },
+    { nama: "Sayyidil Muslimin", kelas: "VIII-A", alamat: "Demong" },
+    { nama: "Shohibul Absor", kelas: "VIII-A", alamat: "Drasuh" },
+    { nama: "Alif Abuhori", kelas: "VIII-B", alamat: "Bali" },
+    { nama: "Ahmad Ghani", kelas: "VIII-B", alamat: "Tasolong" },
+    { nama: "Ahmad Mujibus Sunan", kelas: "VIII-B", alamat: "Denpasar Bali" },
+    { nama: "Aldi Ardianshah", kelas: "VIII-B", alamat: "Taman" },
+    { nama: "Alfa Radiansyah", kelas: "VIII-B", alamat: "Taming" },
+    { nama: "Athoullah", kelas: "VIII-B", alamat: "Marparan" },
+    { nama: "Farhan Abbas Amin", kelas: "VIII-B", alamat: "Taman" },
+    { nama: "Farid Ali", kelas: "VIII-B", alamat: "Surabaya" },
+    { nama: "Fathur Rosyikin", kelas: "VIII-B", alamat: "Jengpaek" },
+    { nama: "Ismail Almuqoddas", kelas: "VIII-B", alamat: "Noreh" },
+    { nama: "Kafana Riski Obbina", kelas: "VIII-B", alamat: "Denpasar Bali" },
+    { nama: "Moh. Basyir Mubarok", kelas: "VIII-B", alamat: "Be'jengguk" },
+    { nama: "Mohammad Azril Ari Sandi", kelas: "VIII-B", alamat: "Bali" },
+    { nama: "Mubarok Romadon", kelas: "VIII-B", alamat: "Jengpaek" },
+    { nama: "Mughis Bayanul Alif", kelas: "VIII-B", alamat: "Marparan" },
+    { nama: "Muhammad Hafid Afandi", kelas: "VIII-B", alamat: "Gigir" },
+    { nama: "Muhammad Ishbir Amali", kelas: "VIII-B", alamat: "Denpasar Bali" },
+    { nama: "Muhammad Kafabillah", kelas: "VIII-B", alamat: "Pramian Taman" },
+    { nama: "Muhammad Nurus Syamsi", kelas: "VIII-B", alamat: "Surabaya" },
+    { nama: "Muhammad Rifqi Farobi", kelas: "VIII-B", alamat: "Denpasar Bali" },
+    { nama: "Muhammad Shafyan Ibn Syakur", kelas: "VIII-B", alamat: "Noreh" },
+    { nama: "Mohammad Suryadi Bahar", kelas: "VIII-B", alamat: "Lombang Laok" },
+    { nama: "Muhammad Syakir Salim", kelas: "VIII-B", alamat: "Madegan" },
+    { nama: "Nurul Hasbi", kelas: "VIII-B", alamat: "Jengpaek" },
+    { nama: "Ramdani Sulaiman Putra", kelas: "VIII-B", alamat: "Noreh" },
+    { nama: "Rifqi Ilzamul Khoiri", kelas: "VIII-B", alamat: "Bujaan" },
+    { nama: "Rizky Rhomadhon", kelas: "VIII-B", alamat: "Denpasar Bali" },
+    { nama: "Sakti Dzikrulloh Aroh", kelas: "VIII-B", alamat: "Noreh" },
+    { nama: "Sultan Fakhreza", kelas: "VIII-B", alamat: "Gianyar" },
+    { nama: "Syarifuddin Mahmud", kelas: "VIII-B", alamat: "Serabi Timur" },
+    { nama: "Ulil Absor", kelas: "VIII-B", alamat: "Marparan" },
+    { nama: "Wildan Zaky Ilyas", kelas: "VIII-B", alamat: "Bantelan" },
+    { nama: "Zakiyul Fuad", kelas: "VIII-B", alamat: "Lombang Laok" },
+    { nama: "Abdan Alvis Akmala", kelas: "IX-A", alamat: "Labang Noreh" },
+    { nama: "Abdul Mu'Iz", kelas: "IX-A", alamat: "Jengpaek" },
+    { nama: "Ahmad Bushiri Annur", kelas: "IX-A", alamat: "Bates Labuhan" },
+    { nama: "Ahmad Romadhoni", kelas: "IX-A", alamat: "Kampao" },
+    { nama: "Ari Maulana Syafi", kelas: "IX-A", alamat: "Jatisari" },
+    { nama: "Dhafin Azka", kelas: "IX-A", alamat: "Taman Barat" },
+    { nama: "Ghulam Machbuby", kelas: "IX-A", alamat: "Anjun Patereman" },
+    { nama: "Ishaq Addailamy", kelas: "IX-A", alamat: "Bates Labuhan" },
+    { nama: "Jakfar Sodik", kelas: "IX-A", alamat: "Rabet Bepoloh" },
+    { nama: "Kholidi Syaputra", kelas: "IX-A", alamat: "Tasolong Sreseh" },
+    { nama: "Miftahul Khoir Aminulloh", kelas: "IX-A", alamat: "Morpao Noreh" },
+    { nama: "Mirza Khairuz Zaki", kelas: "IX-A", alamat: "Denpasar Bali" },
+    { nama: "M. Ilyes Ismail", kelas: "IX-A", alamat: "Ko'olan" },
+    { nama: "Muhammmad Amiruddin Fahmi", kelas: "IX-A", alamat: "Rabet Bepoloh" },
+    { nama: "Muhammad Barazim Karimullah", kelas: "IX-A", alamat: "Tabanan Bali" },
+    { nama: "Muhammad Irfan Arsyad", kelas: "IX-A", alamat: "Tebet Jaksel" },
+    { nama: "Ramdhan Syarif Hidayatullah", kelas: "IX-A", alamat: "Marparan" },
+    { nama: "Rizki Alfarisi", kelas: "IX-A", alamat: "Lombang Laok" },
+    { nama: "Rizki Fardi Yansah", kelas: "IX-A", alamat: "Tasolong Sreseh" },
+    { nama: "Robby Firli", kelas: "IX-A", alamat: "Serabi Barat" },
+    { nama: "Sholehuddin", kelas: "IX-A", alamat: "Serabi Timur" },
+    { nama: "Akromu Ardiansyah", kelas: "IX-B", alamat: "Batu Putih" },
+    { nama: "Ali Wafa Maulidi", kelas: "IX-B", alamat: "Noreh" },
+    { nama: "Alifiandra Pratama", kelas: "IX-B", alamat: "Demong Gigir" },
+    { nama: "Andi Nurul Lubeni", kelas: "IX-B", alamat: "Taman" },
+    { nama: "Habibulloh", kelas: "IX-B", alamat: "Bali" },
+    { nama: "Ilham Abdillah", kelas: "IX-B", alamat: "Bali" },
+    { nama: "Imam Auzaie", kelas: "IX-B", alamat: "Demong Gigir" },
+    { nama: "Imam Daylami", kelas: "IX-B", alamat: "Taming" },
+    { nama: "Imam Hamdani", kelas: "IX-B", alamat: "Jakarta" },
+    { nama: "Moh. Ayyub Mustofa", kelas: "IX-B", alamat: "Noreh" },
+    { nama: "Moh. Fahri", kelas: "IX-B", alamat: "Rabet Bepoloh" },
+    { nama: "Moh. Syafi'I", kelas: "IX-B", alamat: "Marparan" },
+    { nama: "Mohammad Rohman Aldi Hidayat", kelas: "IX-B", alamat: "Noreh" },
+    { nama: "Muhammad Raffi", kelas: "IX-B", alamat: "Gigir" },
+    { nama: "Muhammad Rizqi Dwi Angga", kelas: "IX-B", alamat: "Demong Gigir" },
+    { nama: "Muhammad Sairosi", kelas: "IX-B", alamat: "Taman" },
+    { nama: "Mutawali Sidik", kelas: "IX-B", alamat: "Tasolong Noreh" },
+    { nama: "Shofwanun Naja", kelas: "IX-B", alamat: "Noreh" },
+    { nama: "Sufyan As Tsauri", kelas: "IX-B", alamat: "Bali" },
+    { nama: "Wildan Habibi", kelas: "IX-B", alamat: "Marparan" },
+  ],
+
+  /* ---------- N. DATA GURU & STAF (CONTOH) : [nama, jabatan/mapel] ---------- */
+  guru: [
+    ["KH. Imam Yusuf, S.Pd.", "Penasehat Madrasah"],
+    ["Moh. Rokip, S.Pd.I.", "Kepala Madrasah"],
+    ["Moh. Khairon, S.Pd.I.", "Waka Kurikulum / Matematika"],
+    ["H. Ach. Ibnu Sujak, S.Pd.I.", "Waka Kesiswaan / Fikih"],
+    ["Sirat, S.Pd.", "Waka Sarpras / Sejarah Kebudayaan Islam"],
+    ["Fathul Bari, S.Pd.", "Bendahara / Bahasa Indonesia"],
+    ["Muhammad Khalil, S.Pd.I.", "Pendidikan Kewarganegaraan"],
+    ["Achamd Hasanudin, S.Pd.", "IPA"],
+    ["Muhammad Jawahir, S.Pd.I.", "IPS"],
+    ["Bustanul Hayat, S.Pd.", "Bahasa Madura"],
+    ["Suid, S.Pd.", "Aqidah Akhlak"],
+    ["Hasanudin, S.Pd.", "Penjasorkes"],
+    ["Mahmud, S.Pd.", "Al-Qur'an Hadits"],
+    ["Salman Mubarok, S.Pd.", "Bahasa Arab"],
+    ["Moh. Shiddiq, S.Pd.", "Bahasa Inggris"],
+    ["Kholid Qusairy, S.St.", "Informatika / Operator"],
+    ["Imam Hambali, S.Pd.", "Seni Budaya & Prakarya"],
+    ["Agus Saddam Sabali, S.Pd.", "Bimbingan Konseling / Ahlussunnah wal Jama'ah"],
+    ["Farizki Nursalam", "Koding dan Kecerdasan Artifisial"],
+    ["Walid Bustomi", "Ta'lim Muta'alim"],
+    ["Abdul Wahid Junaedi", "Tartil Qur'an"],
+    ["Muhammad Nabil Ali Utsman", "Pustakawan / Tartil Qur'an"],
+  ],
+
+  /* ---------- O. DATA PRESTASI (CONTOH) ----------
+     foto = alamat foto siswa/piala (boleh kosong ""). */
+  prestasi: [
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-6a251959-6361-4d45-8cc1-af79ec52318c.png", siswa: "M. Naufal Afkar", lomba: "Musabaqah Tilawatil Qur'an Putra", tingkat: "Kecamatan", tahun: "2026" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-ca71515a-77b4-460f-8371-a92eedea5ed4.png", siswa: "Muhammad Shafyan Ibn Syakur", lomba: "Tahfidz Qur'an Putra", tingkat: "Kecamatan", tahun: "2026" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-631bd30f-a56a-4d5f-b500-ec013adeee06.png", siswa: "Sultan Fahreza", lomba: "Turnamen Futsal Antar-MTs", tingkat: "Kecamatan", tahun: "2026" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-71bab306-ca0b-471c-a281-ba32e01df49d.png", siswa: "Salman Alfarisy", lomba: "Olimpiade Sains Madrasah (IPA)", tingkat: "Provinsi", tahun: "2026" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-502c1a78-4a1a-4d34-98d0-804dffaa363e.png", siswa: "Rifqi Ilzamul Khairi", lomba: "Pidato Bahasa Arab Putra", tingkat: "Kecamatan", tahun: "2026" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-2aa0fba9-6c28-4f37-b063-630d4131cb2a.png", siswa: "Farid Ali", lomba: "Pidato Bahasa Inggris Putra", tingkat: "Kecamatan", tahun: "2026" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-2bd40d66-2bbd-41b4-b21a-dd1998bec362.png", siswa: "M. Daiyal Azuma", lomba: "Bulu Tangkis Tunggal Putra", tingkat: "Kecamatan", tahun: "2026" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-1a48c0f0-77d2-4321-999b-b95c7c1532d6.png", siswa: "Panji Sulaiman", lomba: "Catur Putra", tingkat: "Kecamatan", tahun: "2026" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-89cb54ec-44c4-4a5d-b77a-65f8cfa3c322.png", siswa: "Abdul Basith", lomba: "Lomba Lompat Jauh Putra", tingkat: "Kecamatan", tahun: "2026" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-b19496bd-1976-436f-98b9-ea79c8b3c6d4.png", siswa: "Kafana Riski Obbina", lomba: "Lomba Kaligrafi", tingkat: "Kecamatan", tahun: "2026" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-d3ee068d-334b-4771-afb8-9cfaf6fc751f.png", siswa: "M. Haikal Ahda Ghifari", lomba: "Singer Madrasah", tingkat: "Kecamatan", tahun: "2026" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-14924c03-836c-4277-b700-19bc12914e8d.jpg", siswa: "Aan Maulana & Fakhir Abdan Wildani", lomba: "Lomba Pencak Silat Ganda", tingkat: "Kabupaten", tahun: "2025" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-14924c03-836c-4277-b700-19bc12914e8d.jpg", siswa: "Sofwanun Naja & Muhammad Sabirin", lomba: "Lomba Tenis Meja Ganda", tingkat: "Kabupaten", tahun: "2025" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-14924c03-836c-4277-b700-19bc12914e8d.jpg", siswa: "Ali Fahmi Ridho'i", lomba: "Lomba Bulu Tangkis Tunggal Putra", tingkat: "Kebupaten", tahun: "2025" },
+    { foto: "https://cdn.phototourl.com/anon/2026-12-09-a3e75aea-5d75-42c5-a435-9575bb2ff732.png", siswa: "Ach. Fatih Shidqullah", lomba: "Olimpiade Sains Madrasah (Matematika)", tingkat: "Kebupaten", tahun: "2026" }
+  ],
+
+  /* ---------- P. DASBOR ADMIN ----------
+     PIN default "admin123" — WAJIB diganti. Catatan: karena website statis,
+     PIN ini hanya penghalang ringan (bukan keamanan penuh). */
+  admin: {
+    pin: "admin123",
+    kategori: ["Kegiatan", "Prestasi", "Pengumuman"],
+    marquee: "Selamat Datang di Panel Admin MTs Almas'udiyah — Kelola Berita & Informasi Sekolah Tanpa Koding"
   },
 
   /* ---------- J. PETA GOOGLE MAPS ---------- */
@@ -642,7 +1073,7 @@ $('#tujuanGrid').innerHTML = C.tujuan.map((t, i) =>
 
 /* --- Statistik --- */
 $('#statsGrid').innerHTML = C.statistik.map(s =>
-  `<div class="stat reveal">${ico(s.ikon)}<div class="val"><span class="count" data-to="${s.nilai}">0</span>${s.akhiran || ''}</div><div class="lbl">${s.label}</div><div class="desc">${s.ket || ''}</div></div>`).join('');
+  `<button type="button" class="stat reveal" data-key="${s.kunci}" aria-label="${s.label}: ${s.nilai}${s.akhiran || ''}. Klik untuk lihat detail">${ico(s.ikon)}<span class="val"><span class="count" data-to="${s.nilai}">0</span>${s.akhiran || ''}</span><span class="lbl">${s.label}</span><span class="desc">${s.ket || ''}</span><span class="hint">Klik untuk lihat detail ›</span></button>`).join('');
 
 /* --- SPMB --- */
 const S = C.spmb;
@@ -758,6 +1189,286 @@ const rev = new IntersectionObserver(entries => {
 $$('.reveal').forEach(el => rev.observe(el));
 /* Cadangan: jika angka belum terhitung karena observer tidak aktif, tampilkan nilai akhir */
 setTimeout(() => $$('.count').forEach(c => { if (c.textContent === '0' && !c.closest('.in')) c.textContent = fmt(+c.dataset.to); }), 6000);
+
+/* =====================================================================
+   5. FITUR BARU: Berita, Pop-up Statistik, Dasbor Admin — tidak perlu diedit
+   ===================================================================== */
+Object.assign(ICONS, {
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+  news:'<path d="M4 4h13a1 1 0 0 1 1 1v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M18 8h2a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2"/><line x1="8" y1="8" x2="14" y2="8"/><line x1="8" y1="12" x2="14" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/>',
+  arrow:'<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>'
+});
+const MONTHS_FULL = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtTgl = iso => { const d = new Date(iso + 'T00:00:00'); return isNaN(d) ? '' : `${d.getDate()} ${MONTHS_FULL[d.getMonth()]} ${d.getFullYear()}`; };
+const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+let toastT;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3400); }
+
+/* ---------- Modal umum (X, klik di luar, Esc) ---------- */
+const modal = $('#modal'), mBody = $('#mBody'), adm = $('#adm'), admRoot = $('#admRoot');
+let lastFocus = null;
+const syncLock = () => { document.body.style.overflow = (modal.classList.contains('open') || adm.classList.contains('open')) ? 'hidden' : ''; };
+function openModal(title, html, w) {
+  lastFocus = document.activeElement;
+  $('#mTitle').textContent = title; mBody.innerHTML = html;
+  $('#mDlg').style.width = `min(${w || 860}px,100%)`;
+  modal.classList.add('open'); syncLock(); mBody.scrollTop = 0; $('#mClose').focus();
+}
+function closeModal() { modal.classList.remove('open'); syncLock(); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+$('#mClose').addEventListener('click', closeModal);
+modal.addEventListener('mousedown', e => { if (e.target === modal) closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (modal.classList.contains('open')) closeModal(); else if (adm.classList.contains('open')) closeAdmin(); }
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); openAdmin(); }
+});
+
+/* ---------- BERITA: data (localStorage lebih diutamakan dari CONFIG) ---------- */
+const LS_KEY = 'mts_berita_v1';
+const loadBerita = () => {
+  try { const r = localStorage.getItem(LS_KEY); if (r) { const a = JSON.parse(r); if (Array.isArray(a)) return a; } } catch (e) {}
+  return JSON.parse(JSON.stringify(C.berita));
+};
+let BERITA = loadBerita();
+const saveBerita = () => {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(BERITA)); return true; }
+  catch (e) { toast('Gagal menyimpan: penyimpanan browser penuh. Pakai gambar lebih kecil atau URL gambar.'); return false; }
+};
+const sorted = () => [...BERITA].sort((a, b) => (b.tanggal || '').localeCompare(a.tanggal || ''));
+const allKat = () => ['Semua', ...new Set([...C.admin.kategori, ...BERITA.map(n => n.kategori)])];
+let filterKat = 'Semua';
+
+function renderFilter() {
+  if (!allKat().includes(filterKat)) filterKat = 'Semua';
+  $('#beritaFilter').innerHTML = allKat().map(k => `<button type="button" class="chip" data-k="${esc(k)}" aria-pressed="${k === filterKat}">${esc(k)}</button>`).join('');
+}
+function renderBerita() {
+  const list = sorted().filter(n => filterKat === 'Semua' || n.kategori === filterKat);
+  $('#beritaGrid').innerHTML = list.length ? list.map((n, i) =>
+    `<article class="card bcard" style="animation-delay:${i * 60}ms">
+      <div class="bimg">${ico('news')}${n.gambar ? `<img src="${esc(n.gambar)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>
+      <div class="bbody">
+        <div class="bmeta"><span class="tag">${esc(n.kategori)}</span><time datetime="${esc(n.tanggal)}">${fmtTgl(n.tanggal)}</time></div>
+        <h3>${esc(n.judul)}</h3><p>${esc(n.ringkasan)}</p>
+        <button type="button" class="bmore" data-id="${esc(n.id)}">Baca Selengkapnya ${ico('arrow')}</button>
+      </div></article>`).join('')
+    : '<p class="empty" style="grid-column:1/-1">Belum ada berita pada kategori ini.</p>';
+}
+$('#beritaFilter').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; filterKat = b.dataset.k; renderFilter(); renderBerita(); });
+$('#beritaGrid').addEventListener('click', e => {
+  const b = e.target.closest('.bmore'); if (!b) return;
+  const n = BERITA.find(x => x.id === b.dataset.id); if (!n) return;
+  const paras = String(n.isi || '').split(/\n+/).filter(x => x.trim()).map(p => `<p>${esc(p)}</p>`).join('');
+  openModal('Berita Utama',
+    `${n.gambar ? `<div class="art-img"><img src="${esc(n.gambar)}" alt="" onerror="this.parentNode.remove()"></div>` : ''}
+     <div class="bmeta"><span class="tag">${esc(n.kategori)}</span><time>${fmtTgl(n.tanggal)}</time></div>
+     <h2 class="art-t">${esc(n.judul)}</h2><div class="art-b">${paras}</div>`, 780);
+});
+renderFilter(); renderBerita();
+
+/* ---------- STATISTIK: pop-up detail ---------- */
+const tblSiswa = rows => rows.length
+  ? rows.map((s, i) => `<tr><td>${i + 1}</td><td>${esc(s.nama)}</td><td>${esc(s.alamat)}</td></tr>`).join('')
+  : '<tr><td colspan="3" class="empty">Tidak ada data yang cocok.</td></tr>';
+const tableHead = (a, b, c) => `<thead><tr><th>No</th><th>${a}</th><th>${b}</th>${c ? `<th>${c}</th>` : ''}</tr></thead>`;
+
+function showSiswa() {
+  openModal(`Data Siswa (${C.siswa.length})`,
+    `<input class="search" id="qSiswa" type="search" placeholder="Cari nama atau alamat…" aria-label="Cari nama atau alamat siswa" autocomplete="off">
+     <p class="cnt" id="cSiswa"></p>
+     <div class="tbl-wrap"><table class="dt">${tableHead('Nama Lengkap Siswa', 'Alamat')}<tbody id="tSiswa"></tbody></table></div>`);
+  const draw = () => {
+    const q = $('#qSiswa').value.trim().toLowerCase();
+    const r = C.siswa.filter(s => (s.nama + ' ' + s.alamat).toLowerCase().includes(q));
+    $('#tSiswa').innerHTML = tblSiswa(r);
+    $('#cSiswa').textContent = `Menampilkan ${r.length} dari ${C.siswa.length} siswa`;
+  };
+  $('#qSiswa').addEventListener('input', draw); draw();
+}
+function showGuru() {
+  openModal(`Guru & Tenaga Kependidikan (${C.guru.length})`,
+    `<div class="tbl-wrap"><table class="dt">${tableHead('Nama Guru / Staf', 'Jabatan / Mata Pelajaran')}<tbody>${
+      C.guru.map((g, i) => `<tr><td>${i + 1}</td><td>${esc(g[0])}</td><td>${esc(g[1])}</td></tr>`).join('')}</tbody></table></div>`);
+}
+function showRombel() {
+  let sel = C.kelas[0];
+  openModal('Rombongan Belajar / Kelas',
+    `<div class="chips" id="kChips" role="group" aria-label="Pilih kelas"></div><p class="cnt" id="cKelas"></p>
+     <div class="tbl-wrap"><table class="dt">${tableHead('Nama Lengkap Siswa', 'Alamat')}<tbody id="tKelas"></tbody></table></div>`);
+  const draw = () => {
+    $('#kChips').innerHTML = C.kelas.map(k => {
+      const n = C.siswa.filter(s => s.kelas === k).length;
+      return `<button type="button" class="chip" data-k="${esc(k)}" aria-pressed="${k === sel}">Kelas ${esc(k)} (${n})</button>`;
+    }).join('');
+    const r = C.siswa.filter(s => s.kelas === sel);
+    $('#tKelas').innerHTML = tblSiswa(r);
+    $('#cKelas').textContent = `Kelas ${sel} — ${r.length} siswa`;
+  };
+  $('#kChips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { sel = b.dataset.k; draw(); } });
+  draw();
+}
+function showPrestasi() {
+  openModal(`Galeri Prestasi (${C.prestasi.length})`,
+    `<div class="pgrid">${C.prestasi.map(p =>
+      `<article class="pcard"><div class="pfoto">${ico('trophy')}${p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.siswa)}" loading="lazy" onerror="this.remove()">` : ''}</div>
+       <div class="pbody"><h4>${esc(p.siswa)}</h4><p>${esc(p.lomba)}</p><span class="tag">${esc(p.tingkat)}</span><small>${esc(p.tahun)}</small></div></article>`).join('')}</div>`, 940);
+}
+const STAT_ACTION = { siswa: showSiswa, guru: showGuru, rombel: showRombel, prestasi: showPrestasi };
+$('#statsGrid').addEventListener('click', e => { const b = e.target.closest('button.stat'); if (b && STAT_ACTION[b.dataset.key]) STAT_ACTION[b.dataset.key](); });
+
+/* ---------- FOOTER: tombol gembok ---------- */
+$('#lockBtn').innerHTML = ico('lock') + '<span>Admin</span>';
+$('#lockBtn').addEventListener('click', openAdmin);
+
+/* ---------- DASBOR ADMIN ---------- */
+let auth = false, view = 'list', editId = null, imgData = '';
+const SKEY = 'mts_admin_ok';
+$('#marqText').textContent = `${C.admin.marquee}      •      ${C.admin.marquee}`;
+
+function openAdmin() {
+  lastFocus = document.activeElement;
+  try { auth = sessionStorage.getItem(SKEY) === '1'; } catch (e) { auth = false; }
+  view = 'list'; editId = null; imgData = '';
+  adm.classList.add('open'); syncLock(); renderAdmin();
+}
+function closeAdmin() { adm.classList.remove('open'); syncLock(); renderFilter(); renderBerita(); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+
+function admHead() {
+  return `<header class="adm-top"><div><h1>Panel Admin ${esc(C.sekolah.nama)}</h1>
+    <div class="status"><i class="live"></i>Status: Aktif • Perubahan tersimpan otomatis di browser ini</div></div>
+    <div class="acts"><button type="button" class="btn btn-ghost btn-sm" data-act="close">Lihat Website</button><button type="button" class="btn btn-light btn-sm" data-act="out">Keluar</button></div></header>`;
+}
+function vList() {
+  const cnt = {}; BERITA.forEach(n => cnt[n.kategori] = (cnt[n.kategori] || 0) + 1);
+  const s = sorted();
+  return `<div class="lh"><h2>Daftar Berita</h2><button type="button" class="btn btn-primary btn-sm" data-act="add">+ Tambah Berita Baru</button></div>
+    <div class="sum"><span>Total: ${BERITA.length}</span>${Object.entries(cnt).map(([k, v]) => `<span>${esc(k)}: ${v}</span>`).join('')}</div>` +
+    (s.length ? s.map(n => `<div class="arow"><div class="th">${n.gambar ? `<img src="${esc(n.gambar)}" alt="" onerror="this.remove()">` : ico('news')}</div>
+      <div class="ainfo"><b>${esc(n.judul)}</b><small>${esc(n.kategori)} • ${fmtTgl(n.tanggal)}</small></div>
+      <div class="aact"><button type="button" class="btn btn-outline btn-sm" data-act="edit" data-id="${esc(n.id)}">Edit</button><button type="button" class="btn btn-danger btn-sm" data-act="del" data-id="${esc(n.id)}">Hapus</button></div></div>`).join('')
+      : '<p class="empty">Belum ada berita. Klik “Tambah Berita Baru”.</p>');
+}
+function vForm() {
+  const n = editId ? BERITA.find(x => x.id === editId) : null;
+  const kats = [...new Set([...C.admin.kategori, ...(n ? [n.kategori] : [])])];
+  return `<h2>${n ? 'Edit Berita' : 'Tambah Berita Baru'}</h2>
+  <form id="fBerita" autocomplete="off">
+    <div class="fld"><label for="fJudul">Judul Berita</label><input id="fJudul" required maxlength="140" value="${esc(n?.judul)}"></div>
+    <div class="row2">
+      <div class="fld"><label for="fKat">Kategori</label><select id="fKat">${kats.map(k => `<option${n && n.kategori === k ? ' selected' : ''}>${esc(k)}</option>`).join('')}</select></div>
+      <div class="fld"><label for="fTgl">Tanggal Terbit</label><input type="date" id="fTgl" required value="${esc(n?.tanggal || today())}"></div>
+    </div>
+    <div class="fld"><label for="fGambar">URL Foto (opsional)</label>
+      <input id="fGambar" placeholder="https://…/foto.jpg" value="${esc(imgData.startsWith('data:') ? '' : imgData)}">
+      <small>Atau unggah dari perangkat (otomatis dikecilkan):</small>
+      <input type="file" id="fFile" accept="image/*">
+      <div class="fprev" id="fPrev"></div>
+      <div><button type="button" class="btn btn-outline btn-sm" data-act="clearimg">Hapus Gambar</button></div>
+    </div>
+    <div class="fld"><label for="fIsi">Isi Berita</label><textarea id="fIsi" required>${esc(n?.isi)}</textarea><small>Pisahkan paragraf dengan baris kosong.</small></div>
+    <div class="btnrow"><button type="submit" class="btn btn-primary btn-sm">Simpan Berita</button><button type="button" class="btn btn-outline btn-sm" data-act="nav" data-v="list">Batal</button></div>
+  </form>`;
+}
+function vExport() {
+  return `<h2>Export / Salin Kode CONFIG Terbaru</h2>
+  <p style="margin-bottom:12px;color:var(--gray700)">Website ini statis, jadi perubahan lewat dasbor hanya tersimpan di browser ini. Agar permanen dan terlihat semua pengunjung:</p>
+  <ol class="steps"><li>Klik <b>Salin Kode CONFIG Terbaru</b>.</li><li>Buka <code>index.html</code>, cari blok <code>berita: [ … ],</code> di dalam <code>const CONFIG</code>.</li><li>Ganti seluruh blok itu dengan kode yang disalin, simpan, lalu upload ke GitHub.</li><li>Setelah itu, klik <b>Reset ke Data CONFIG</b> agar browser memakai data dari file.</li></ol>
+  <div class="note" id="xWarn" hidden></div>
+  <textarea class="code" id="xCode" readonly spellcheck="false" aria-label="Kode CONFIG berita"></textarea>
+  <div class="btnrow"><button type="button" class="btn btn-primary btn-sm" data-act="copy">Salin Kode CONFIG Terbaru</button><button type="button" class="btn btn-danger btn-sm" data-act="reset">Reset ke Data CONFIG</button></div>`;
+}
+function exportCode() {
+  const body = sorted().map(n => '    {\n' + Object.entries(n).map(([k, v]) => `      ${k}: ${JSON.stringify(v)}`).join(',\n') + '\n    }').join(',\n');
+  return `  berita: [\n${body}\n  ],`;
+}
+function setPrev() {
+  const p = $('#fPrev'); if (!p) return;
+  p.innerHTML = imgData ? `<img src="${esc(imgData)}" alt="Pratinjau gambar" onerror="this.replaceWith(document.createTextNode('Gambar tidak dapat dimuat'))">` : '<span>Belum ada gambar</span>';
+}
+function renderAdmin() {
+  if (!auth) {
+    admRoot.innerHTML = `<div class="adm-card login"><h2>Masuk Panel Admin</h2><p>Masukkan PIN untuk mengelola berita sekolah.</p>
+      <div class="fld"><label for="pin">PIN / Password</label><input id="pin" type="password" autocomplete="off"></div>
+      <p class="err" id="pinErr"></p>
+      <div class="btnrow" style="justify-content:center"><button type="button" class="btn btn-primary btn-sm" data-act="login">Masuk</button><button type="button" class="btn btn-outline btn-sm" data-act="close">Batal</button></div></div>`;
+    setTimeout(() => { const p = $('#pin'); if (p) p.focus(); }, 60);
+    return;
+  }
+  const tabs = [['list', 'Daftar Berita'], ['form', editId ? 'Edit Berita' : 'Tambah Berita'], ['export', 'Export / Salin CONFIG']];
+  admRoot.innerHTML = admHead() +
+    `<nav class="anav">${tabs.map(([k, t]) => `<button type="button" data-act="nav" data-v="${k}" class="${view === k ? 'on' : ''}">${t}</button>`).join('')}</nav>
+     <section class="adm-card">${view === 'list' ? vList() : view === 'form' ? vForm() : vExport()}</section>`;
+  if (view === 'form') setPrev();
+  if (view === 'export') {
+    $('#xCode').value = exportCode();
+    const big = BERITA.filter(n => (n.gambar || '').startsWith('data:')).length;
+    if (big) { const w = $('#xWarn'); w.hidden = false; w.textContent = `Perhatian: ${big} berita memakai gambar unggahan perangkat sehingga kodenya sangat panjang. Untuk file yang ringan, upload gambar ke folder repository GitHub lalu isi kolom URL Foto (mis. "foto/berita1.jpg").`; }
+  }
+}
+function tryLogin() {
+  const v = $('#pin').value;
+  if (v === String(C.admin.pin)) { auth = true; try { sessionStorage.setItem(SKEY, '1'); } catch (e) {} renderAdmin(); toast('Berhasil masuk. Selamat datang, Admin!'); }
+  else { $('#pinErr').textContent = 'PIN salah. Silakan coba lagi.'; $('#pin').select(); }
+}
+admRoot.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pin') { e.preventDefault(); tryLogin(); } });
+admRoot.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, id = b.dataset.id;
+  if (a === 'login') tryLogin();
+  else if (a === 'close') closeAdmin();
+  else if (a === 'out') { auth = false; try { sessionStorage.removeItem(SKEY); } catch (er) {} closeAdmin(); toast('Anda telah keluar dari panel admin.'); }
+  else if (a === 'nav') { if (b.dataset.v === 'form' && view !== 'form') { editId = null; imgData = ''; } if (b.dataset.v !== 'form') editId = null; view = b.dataset.v; renderAdmin(); }
+  else if (a === 'add') { editId = null; imgData = ''; view = 'form'; renderAdmin(); }
+  else if (a === 'edit') { const n = BERITA.find(x => x.id === id); if (n) { editId = id; imgData = n.gambar || ''; view = 'form'; renderAdmin(); } }
+  else if (a === 'del') {
+    const n = BERITA.find(x => x.id === id);
+    if (n && confirm(`Hapus berita "${n.judul}"?`)) { BERITA = BERITA.filter(x => x.id !== id); saveBerita(); renderAdmin(); toast('Berita dihapus.'); }
+  }
+  else if (a === 'clearimg') { imgData = ''; $('#fGambar').value = ''; $('#fFile').value = ''; setPrev(); }
+  else if (a === 'copy') {
+    const ta = $('#xCode');
+    try { await navigator.clipboard.writeText(ta.value); } catch (er) { ta.select(); document.execCommand('copy'); }
+    toast('Kode CONFIG berhasil disalin. Tempel ke index.html.');
+  }
+  else if (a === 'reset') {
+    if (confirm('Hapus semua perubahan di browser ini dan kembali ke data CONFIG di file?')) {
+      try { localStorage.removeItem(LS_KEY); } catch (er) {}
+      BERITA = JSON.parse(JSON.stringify(C.berita)); renderAdmin(); toast('Data dikembalikan ke CONFIG.');
+    }
+  }
+});
+admRoot.addEventListener('input', e => { if (e.target.id === 'fGambar') { imgData = e.target.value.trim(); setPrev(); } });
+admRoot.addEventListener('change', e => {
+  if (e.target.id !== 'fFile' || !e.target.files[0]) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const k = Math.min(1, 900 / Math.max(im.width, im.height)), cv = document.createElement('canvas');
+      cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+      cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
+      imgData = cv.toDataURL('image/jpeg', .78); $('#fGambar').value = ''; setPrev();
+    };
+    im.onerror = () => toast('File bukan gambar yang valid.');
+    im.src = fr.result;
+  };
+  fr.readAsDataURL(e.target.files[0]);
+});
+admRoot.addEventListener('submit', e => {
+  if (e.target.id !== 'fBerita') return;
+  e.preventDefault();
+  const judul = $('#fJudul').value.trim(), isi = $('#fIsi').value.trim();
+  if (!judul || !isi) { toast('Judul dan isi berita wajib diisi.'); return; }
+  const flat = isi.replace(/\s+/g, ' ');
+  const item = { id: editId || ('b' + Date.now()), judul, kategori: $('#fKat').value, tanggal: $('#fTgl').value || today(), gambar: imgData,
+    ringkasan: flat.length > 150 ? flat.slice(0, 147).trim() + '…' : flat, isi };
+  const backup = JSON.stringify(BERITA), i = BERITA.findIndex(x => x.id === editId);
+  if (editId && i > -1) BERITA[i] = item; else BERITA.unshift(item);
+  if (!saveBerita()) { BERITA = JSON.parse(backup); return; }
+  toast('Berita tersimpan & langsung tampil di halaman utama.');
+  editId = null; imgData = ''; view = 'list'; renderAdmin();
+});
 </script>
 </body>
 </html>
